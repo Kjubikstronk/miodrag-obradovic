@@ -45,6 +45,9 @@ p{margin:0 0 16px;max-width:60ch}
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .go{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;margin:8px 16px 0 0}
+button.go{border:0;font:inherit;font-weight:700;cursor:pointer}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#mail a{font-size:20px;font-weight:700;margin-right:16px;overflow-wrap:anywhere}
 svg{width:100%;height:auto;display:block}
 svg text{font:700 17px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--ink)}
 .red{background:var(--red);color:#fff}
@@ -167,7 +170,35 @@ footer{border-top:1px solid var(--rule)}
 </main>
 <footer class="band"><div class="in">
   <h2>Contact</h2>
-  <p>I take bug fix and debugging work in JavaScript, TypeScript, Node, Python, Java and Spring, in English or German. Reach me through <a href="https://github.com/Kjubikstronk">my GitHub profile</a>.</p>
+  <p>I take bug fix and debugging work in JavaScript, TypeScript, Node, Python, Java and Spring, in English or German. You can also find me on <a href="https://github.com/Kjubikstronk">GitHub</a>.</p>
+  <p id="mail" aria-live="polite"><button class="go" id="show" type="button">Show email</button></p>
 </div></footer>
+<script>
+{
+  // The address is put together on click, so simple spam bots don't find it in the source.
+  const box = document.getElementById('mail');
+  document.getElementById('show').addEventListener('click', () => {
+    const at = String.fromCharCode(64);
+    const address = ['790kcm', 'liamg'].map((part) => [...part].reverse().join('')).join(at) + '.' + 'com';
+    const link = document.createElement('a');
+    link.href = 'mail' + 'to:' + address;
+    link.textContent = address;
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'go';
+    copy.textContent = 'Copy';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        copy.textContent = 'Copied';
+      } catch {
+        getSelection().selectAllChildren(link);
+      }
+    });
+    box.replaceChildren(link, copy);
+    link.focus();
+  });
+}
+</script>
 </body>
 </html>
