@@ -53,7 +53,7 @@ svg text{font:700 17px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--in
 .stops li:last-child{padding-bottom:0}
 .stops li::before{content:"";position:absolute;left:-17px;top:0;width:14px;height:14px;border:6px solid #111;border-radius:50%;background:#fff}
 .stops p{margin:0}
-img{display:block;width:100%;height:auto;border-radius:10px}
+img,video{display:block;width:100%;height:auto;border-radius:10px}
 .game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .game h2{margin-bottom:16px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(16px,2.5vw,32px)}
@@ -93,11 +93,11 @@ footer{border-top:1px solid var(--rule)}
 
 <section class="band"><div class="in">
   <div class="game">
-    <a class="big" href="https://typingcells.com/"><img src="img/typing-cells.jpg" width="1200" height="630" alt="Typing Cells: jelly blobs race through a forest while the player types a science fact"></a>
+    <a href="https://typingcells.com/" aria-label="Play Typing Cells"><video id="race" src="img/typing-cells-race.mp4" poster="img/typing-cells-race.jpg" width="960" height="540" muted loop playsinline preload="metadata" aria-label="A Typing Cells race: four blobs heading for the finish line while the player types at 100 words per minute"></video></a>
     <div>
-      <h2>I made a game</h2>
-      <p>Typing Cells is a free typing race in your browser. You type real science facts, race friends live, and fight bosses like Mucus Rex.</p>
-      <a class="go" href="https://typingcells.com/">Play Typing Cells</a>
+      <h2>Typing Cells</h2>
+      <p>My typing game. You race friends or bots by typing science facts, and there are boss fights. It runs in the browser and it's free.</p>
+      <a class="go" href="https://typingcells.com/">Play it</a>
     </div>
   </div>
   <div class="pair">
@@ -107,30 +107,31 @@ footer{border-top:1px solid var(--rule)}
 </div></section>
 
 <section class="band red"><div class="in">
-  <h2>What I fixed, and where</h2>
+  <h2>Merged fixes</h2>
   <ul class="stops">
     <li><h3>Node.js</h3><p><a href="https://github.com/nodejs/node/pull/66421">Printing a detached DataView</a> pushed everything after it too far right. I found it while porting the same code to Deno.</p></li>
     <li><h3>Babel, 3 fixes</h3><p>Compiled code that <a href="https://github.com/babel/babel/pull/18214">dropped a variable</a>, <a href="https://github.com/babel/babel/pull/18477">lost <code>this</code></a> in an optional call, or <a href="https://github.com/babel/babel/pull/18261">wrote to the wrong variable</a> in a loop.</p></li>
     <li><h3>Astro, 2 fixes</h3><p>Redirects that <a href="https://github.com/withastro/astro/pull/18188">never reached the page</a> on Netlify and Cloudflare, and a <a href="https://github.com/withastro/astro/pull/17742">build that failed</a> on dynamic routes. Credited in the <a href="https://astro.build/blog/astro-730/">7.3</a> and <a href="https://astro.build/blog/astro-750/">7.5</a> release posts.</p></li>
-    <li><h3>Prettier, 8 fixes</h3><p>Mostly <a href="https://github.com/prettier/prettier/pull/19939">comments that moved</a> every time you formatted the file, so it never settled.</p></li>
+    <li><h3>Prettier, 8 fixes</h3><p>Mostly <a href="https://github.com/prettier/prettier/pull/19939">comments that moved</a> every time you formatted the file.</p></li>
     <li><h3>marked, 6 fixes</h3><p>Markdown details such as <a href="https://github.com/markedjs/marked/pull/4075">indentation after a line break</a> that got rendered when it shouldn't.</p></li>
-    <li><h3>jsdom, 4 fixes</h3><p>Browser behaviour that was missing, from <a href="https://github.com/jsdom/jsdom/pull/4244">scripts that never ran</a> to <a href="https://github.com/jsdom/jsdom/pull/4433">braille labels</a>.</p></li>
-    <li><h3>Four more</h3><p><a href="https://github.com/honojs/hono/pull/5243">Hono</a>, <a href="https://github.com/supabase/supabase-js/pull/2641">Supabase</a>, <a href="https://github.com/fastify/fastify/pull/7001">Fastify</a> and <a href="https://github.com/home-assistant/core/pull/180532">Home Assistant</a>, one fix each.</p></li>
+    <li><h3>jsdom, 4 fixes</h3><p>Missing browser features, like <a href="https://github.com/jsdom/jsdom/pull/4433">braille labels</a>, and <a href="https://github.com/jsdom/jsdom/pull/4244">scripts that never ran</a>.</p></li>
+    <li><h3>Others</h3><p><a href="https://github.com/honojs/hono/pull/5243">Hono</a>, <a href="https://github.com/supabase/supabase-js/pull/2641">Supabase</a>, <a href="https://github.com/fastify/fastify/pull/7001">Fastify</a> and <a href="https://github.com/home-assistant/core/pull/180532">Home Assistant</a>, one fix each.</p></li>
   </ul>
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>What else I'm building</h2>
+  <h2>Other projects</h2>
   <div class="made">
     <div><a href="https://github.com/Kjubikstronk/belegt-ai"><img src="img/belegt.jpg" width="589" height="398" loading="lazy" alt="Belegt shows a passage of the EU AI Act with the quoted sentence highlighted in yellow"></a></div>
-    <div><h3><a href="https://github.com/Kjubikstronk/belegt-ai">Belegt</a></h3><p>Answers questions about EU and Austrian IT law, with the exact sentence from the law beside each answer. If the law doesn't say, neither does Belegt.</p>
-    <h3><a href="https://github.com/Kjubikstronk/slop-free">slop-free</a></h3><p>A Claude Code skill for AI-assisted pull requests, built from every way mine went wrong.</p></div>
+    <div><h3><a href="https://github.com/Kjubikstronk/belegt-ai">Belegt</a></h3><p>Answers questions about EU and Austrian IT law, with the exact sentence from the law beside each answer.</p>
+    <h3><a href="https://github.com/Kjubikstronk/slop-free">slop-free</a></h3><p>A Claude Code skill for AI-assisted pull requests, based on the mistakes I made in mine.</p></div>
   </div>
 </div></section>
 </main>
 <footer class="band"><div class="in">
-  <h2>Have a bug you can reproduce?</h2>
+  <h2>Contact</h2>
   <p>I take bug fix and debugging work in JavaScript, TypeScript, Node, Python, Java and Spring, in English or German. Reach me through <a href="https://github.com/Kjubikstronk">my GitHub profile</a>.</p>
 </div></footer>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("race").play().catch(()=>{})</script>
 </body>
 </html>
