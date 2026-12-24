@@ -53,7 +53,7 @@ svg text{font:700 17px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--in
 .stops li:last-child{padding-bottom:0}
 .stops li::before{content:"";position:absolute;left:-17px;top:0;width:14px;height:14px;border:6px solid #111;border-radius:50%;background:#fff}
 .stops p{margin:0}
-img,video{display:block;width:100%;height:auto;border-radius:10px}
+img{display:block;width:100%;height:auto;border-radius:10px}
 .game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .game h2{margin-bottom:16px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(16px,2.5vw,32px)}
@@ -93,16 +93,16 @@ footer{border-top:1px solid var(--rule)}
 
 <section class="band"><div class="in">
   <div class="game">
-    <a href="https://typingcells.com/" aria-label="Play Typing Cells"><video id="race" src="img/typing-cells-race.mp4" poster="img/typing-cells-race.jpg" width="960" height="540" muted loop playsinline preload="metadata" aria-label="A Typing Cells race: four blobs heading for the finish line while the player types at 100 words per minute"></video></a>
+    <a href="https://typingcells.com/" aria-label="Play Typing Cells"><img src="img/race-nature.jpg" width="1920" height="1080" alt="A Typing Cells race in the forest: four blobs in hats heading for the finish line above a fact about bamboo"></a>
     <div>
       <h2>Typing Cells</h2>
-      <p>My typing game. You race friends or bots by typing science facts, and there are boss fights. It runs in the browser and it's free.</p>
+      <p>My typing game. You race friends or bots by typing science facts. It runs in the browser and it's free.</p>
       <a class="go" href="https://typingcells.com/">Play it</a>
     </div>
   </div>
   <div class="pair">
-    <a href="https://typingcells.com/"><img src="img/typing-cells-boss.jpg" width="1280" height="720" loading="lazy" alt="Boss fight against Mucus Rex, a green slime monster with a crown"></a>
-    <a href="https://typingcells.com/"><img src="img/typing-cells-results.jpg" width="1280" height="720" loading="lazy" alt="Results screen with three jelly blobs on a podium"></a>
+    <a href="https://typingcells.com/"><img src="img/race-space.jpg" width="1280" height="720" loading="lazy" alt="A Typing Cells race in space"></a>
+    <a href="https://typingcells.com/"><img src="img/race-chemistry.jpg" width="1280" height="720" loading="lazy" alt="A Typing Cells race in the chemistry lab"></a>
   </div>
 </div></section>
 
@@ -132,6 +132,5 @@ footer{border-top:1px solid var(--rule)}
   <h2>Contact</h2>
   <p>I take bug fix and debugging work in JavaScript, TypeScript, Node, Python, Java and Spring, in English or German. Reach me through <a href="https://github.com/Kjubikstronk">my GitHub profile</a>.</p>
 </div></footer>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("race").play().catch(()=>{})</script>
 </body>
 </html>
