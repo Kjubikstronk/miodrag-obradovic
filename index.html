@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Miodrag Obradovic, developer in Vienna</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Miodrag Obradovic is a developer in Vienna who fixes bugs in open-source projects, with merged fixes in Node.js, Prettier, Babel, Astro, jsdom and more. On GitHub as Kjubikstronk.">
+<meta name="description" content="Miodrag Obradovic is a developer in Vienna. Projects in React, Node.js, Python and Java with Spring Boot, plus merged fixes in Node.js, Prettier, Babel and Astro. On GitHub as Kjubikstronk.">
 <link rel="canonical" href="https://kjubikstronk.github.io/miodrag-obradovic/">
 <meta property="og:url" content="https://kjubikstronk.github.io/miodrag-obradovic/">
 <meta property="og:type" content="profile">
@@ -25,7 +25,7 @@
     "description": "Developer in Vienna. Open-source bug fixes in JavaScript tooling, and maker of the typing game Typing Cells.",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "FH Technikum Wien" },
     "homeLocation": { "@type": "City", "name": "Vienna" },
-    "knowsAbout": ["JavaScript", "TypeScript", "Node.js", "Python", "Java"],
+    "knowsAbout": ["Java", "Spring Boot", "JavaScript", "TypeScript", "React", "Node.js", "Python", "PostgreSQL", "Docker"],
     "sameAs": ["https://github.com/Kjubikstronk"]
   }
 }
@@ -57,12 +57,17 @@ img{display:block;width:100%;height:auto;border-radius:10px}
 .game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .game h2{margin-bottom:16px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(16px,2.5vw,32px)}
-.made{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.made{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .made img{border:1px solid var(--rule)}
-.made p{color:var(--soft);margin:0 0 28px}.made p:last-child{margin:0}
-.made h3{font-size:24px}
+.made h2,.tight{margin-bottom:16px}
+.line{border-top:1px solid var(--rule)}
+.with{margin:clamp(24px,3vw,40px) 0 12px}
+.tech{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.tech div{border-top:2px solid var(--ink);padding:12px 0 22px}
+.tech dt{font-weight:700}
+.tech dd{margin:2px 0 0;color:var(--soft)}
 footer{border-top:1px solid var(--rule)}
-@media(max-width:760px){.hero,.game,.made{grid-template-columns:minmax(0,1fr)}.stops li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero,.game,.made,.tech{grid-template-columns:minmax(0,1fr)}.stops li{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -104,10 +109,50 @@ footer{border-top:1px solid var(--rule)}
     <a href="https://typingcells.com/"><img src="img/race-space.jpg" width="1280" height="720" loading="lazy" alt="A Typing Cells race in space"></a>
     <a href="https://typingcells.com/"><img src="img/race-chemistry.jpg" width="1280" height="720" loading="lazy" alt="A Typing Cells race in the chemistry lab"></a>
   </div>
+    <h3 class="with">Built with</h3>
+    <dl class="tech">
+      <div><dt>React, Vite and Tailwind CSS</dt><dd>The game itself. Framer Motion handles the animations.</dd></div>
+      <div><dt>Node.js, Express and Socket.IO</dt><dd>Live races. The server keeps the time and decides who won, not the browser.</dd></div>
+      <div><dt>PostgreSQL</dt><dd>Stores player progress. Hosted on Neon.</dd></div>
+      <div><dt>Playwright and Vitest</dt><dd>Browser and unit tests, including races with several players at once.</dd></div>
+      <div><dt>Anti-cheat on the server</dt><dd>Checks typing rhythm and speed, so pasted text and simple bots don't count.</dd></div>
+    </dl>
+</div></section>
+
+<section class="band line"><div class="in">
+  <div class="made">
+    <a href="https://github.com/Kjubikstronk/belegt-ai"><img src="img/belegt.jpg" width="589" height="398" loading="lazy" alt="Belegt shows a passage of the EU AI Act with the quoted sentence highlighted in yellow"></a>
+    <div>
+      <h2>Belegt</h2>
+      <p>Answers questions about EU and Austrian IT law, and shows the exact sentence from the law beside each answer. If a quote isn't in the law word for word, the answer isn't shown.</p>
+      <p><a href="https://github.com/Kjubikstronk/belegt-ai">Code and test results on GitHub</a></p>
+    </div>
+  </div>
+    <h3 class="with">Built with</h3>
+    <dl class="tech">
+      <div><dt>Python and FastAPI</dt><dd>The API, and the code that compares every quote with the law.</dd></div>
+      <div><dt>PostgreSQL with pgvector</dt><dd>Finds the passages closest in meaning to the question.</dd></div>
+      <div><dt>Ollama</dt><dd>Runs the language model on the laptop, so nothing is sent to a cloud service.</dd></div>
+      <div><dt>Docker</dt><dd>Starts the database and the page with one command.</dd></div>
+      <div><dt>pytest and an evaluation set</dt><dd>On 25 test questions it cited the right section for 18 of 20, and turned down all 5 that the laws don't answer.</dd></div>
+    </dl>
+</div></section>
+
+<section class="band line"><div class="in">
+    <h2 class="tight">Saluro</h2>
+    <p>A payment system prototype, and my diploma project at HTL Wien West in a team of three. Users send each other money under a username, and pay in or out with prepaid codes. It isn't connected to real banks.</p>
+    <p>I worked on the backend, set up the server and connected the frontend to the backend. The code is private.</p>
+    <h3 class="with">Built with</h3>
+    <dl class="tech">
+      <div><dt>Java 21 and Spring Boot</dt><dd>The REST API for accounts, transfers and payment codes.</dd></div>
+      <div><dt>Spring Security and JWT</dt><dd>Sign-in with a username and password. No email address needed.</dd></div>
+      <div><dt>MariaDB and Flyway</dt><dd>Balances and history. Each transfer is one database transaction, so it goes through completely or not at all.</dd></div>
+      <div><dt>Docker Compose and nginx</dt><dd>Runs the database, backend and frontend together. We ran it on a Raspberry Pi.</dd></div>
+    </dl>
 </div></section>
 
 <section class="band red"><div class="in">
-  <h2>Merged fixes</h2>
+  <h2>Merged open-source fixes</h2>
   <ul class="stops">
     <li><h3>Node.js</h3><p><a href="https://github.com/nodejs/node/pull/66421">Printing a detached DataView</a> pushed everything after it too far right. I found it while porting the same code to Deno.</p></li>
     <li><h3>Babel, 3 fixes</h3><p>Compiled code that <a href="https://github.com/babel/babel/pull/18214">dropped a variable</a>, <a href="https://github.com/babel/babel/pull/18477">lost <code>this</code></a> in an optional call, or <a href="https://github.com/babel/babel/pull/18261">wrote to the wrong variable</a> in a loop.</p></li>
@@ -119,14 +164,6 @@ footer{border-top:1px solid var(--rule)}
   </ul>
 </div></section>
 
-<section class="band"><div class="in">
-  <h2>Other projects</h2>
-  <div class="made">
-    <div><a href="https://github.com/Kjubikstronk/belegt-ai"><img src="img/belegt.jpg" width="589" height="398" loading="lazy" alt="Belegt shows a passage of the EU AI Act with the quoted sentence highlighted in yellow"></a></div>
-    <div><h3><a href="https://github.com/Kjubikstronk/belegt-ai">Belegt</a></h3><p>Answers questions about EU and Austrian IT law, with the exact sentence from the law beside each answer.</p>
-    <h3><a href="https://github.com/Kjubikstronk/slop-free">slop-free</a></h3><p>A Claude Code skill for AI-assisted pull requests, based on the mistakes I made in mine.</p></div>
-  </div>
-</div></section>
 </main>
 <footer class="band"><div class="in">
   <h2>Contact</h2>
